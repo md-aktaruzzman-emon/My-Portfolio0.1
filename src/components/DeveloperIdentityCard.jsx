@@ -3,9 +3,9 @@ import { site } from '../data/site'
 
 function Field({ label, children }) {
   return (
-    <div className="grid grid-cols-[7.5rem_1fr] gap-x-3 gap-y-0.5 sm:grid-cols-[8.5rem_1fr]">
-      <span className="text-muted">{label}:</span>
-      <span className="text-text">{children}</span>
+    <div className="grid grid-cols-[7rem_1fr] items-start gap-x-3 gap-y-0.5 sm:grid-cols-[8rem_1fr]">
+      <span className="pt-0.5 font-mono text-[11px] text-muted">{label}:</span>
+      <div className="font-mono text-[12px] font-medium text-text">{children}</div>
     </div>
   )
 }
@@ -16,80 +16,145 @@ export default function DeveloperIdentityCard({ className = '' }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.97 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.5, delay: 0.1 }}
-      className={`w-full max-w-md ${className}`}
+      initial={{ opacity: 0, scale: 0.96, y: 20 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      transition={{ duration: 0.65, delay: 0.15, ease: [0.21, 0.47, 0.32, 0.98] }}
+      className={`w-full max-w-[480px] ${className}`}
     >
-      <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-xl shadow-accent/10 shadow-black/40 ring-1 ring-accent/15">
-        <div className="flex items-center justify-between border-b border-border bg-navbar px-4 py-3">
-          <div className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#ef4444]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#eab308]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-success" />
-            <span className="ml-2 font-mono text-[10px] text-muted sm:text-xs">
-              {card.terminalUser} ~ identity
+      {/* Outer glow */}
+      <div className="relative rounded-2xl p-px bg-gradient-to-br from-accent/30 via-border to-transparent shadow-2xl shadow-accent/8">
+        <div className="relative overflow-hidden rounded-[calc(1rem-1px)] border border-border/50 bg-surface backdrop-blur-xl">
+
+          {/* macOS-style title bar */}
+          <div className="flex items-center justify-between border-b border-border/60 bg-surface-hover/60 px-4 py-2.5">
+            <div className="flex items-center gap-1.5">
+              <span className="h-3 w-3 rounded-full bg-[#ff5f56] shadow-sm shadow-red-500/40" />
+              <span className="h-3 w-3 rounded-full bg-[#ffbd2e] shadow-sm shadow-yellow-500/40" />
+              <span className="h-3 w-3 rounded-full bg-[#27c93f] shadow-sm shadow-green-500/40" />
+              <span className="ml-2 font-mono text-[11px] text-muted">
+                {card.terminalUser} — identity.json
+              </span>
+            </div>
+            <span className="flex items-center gap-1.5 rounded-full border border-success/35 bg-success/8 px-2.5 py-0.5 font-mono text-[10px] font-medium text-success">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-60" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-success" />
+              </span>
+              {card.liveStatus}
             </span>
           </div>
-          <span className="flex items-center gap-1.5 rounded-full border border-success/30 bg-success/10 px-2 py-0.5 font-mono text-[10px] font-medium text-success">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-success" />
-            {card.liveStatus}
-          </span>
-        </div>
 
-        {/* Command prompt */}
-        <div className="border-b border-border bg-bg/60 px-4 py-2.5 font-mono text-xs sm:text-sm">
-          <span className="text-accent-secondary">&gt;</span>{' '}
-          <span className="text-accent">{card.command}</span>
-          <span className="cursor-blink ml-0.5 inline-block h-4 w-2 align-middle bg-accent-secondary" />
-        </div>
-
-        {/* Identity output */}
-        <div className="space-y-3 px-4 py-5 font-mono text-xs leading-relaxed sm:text-[13px] sm:leading-relaxed">
-          <div className="mb-4 border-l-2 border-accent/40 pl-3 text-muted">
-            <span className="text-accent-secondary">//</span> parsed OK · v1.0
+          {/* Command prompt */}
+          <div className="flex items-center gap-2 border-b border-border/50 bg-bg/70 px-4 py-2 font-mono text-[12px] sm:text-[13px]">
+            <span className="text-accent font-bold">❯</span>
+            <span className="text-accent-secondary font-medium">{card.command}</span>
+            <span className="cursor-blink inline-block h-3.5 w-[7px] rounded-sm bg-accent-secondary/80" />
           </div>
 
-          <Field label="Name">{site.name}</Field>
-          <Field label="Role">{site.role}</Field>
-          <Field label="Education">{education.university}</Field>
-          <Field label="Current Status">{card.currentStatus}</Field>
-          <Field label="Started">{card.started}</Field>
+          {/* Payload */}
+          <div className="space-y-2.5 px-5 py-5 font-mono text-[12px] leading-relaxed">
+            {/* Comment header */}
+            <div className="mb-4 flex items-center gap-2 border-l-2 border-accent/40 pl-3">
+              <span className="text-muted text-[11px]">
+                <span className="text-accent/70">//</span> student_profile_v2.0 · status{' '}
+                <span className="text-success">200 OK</span>
+              </span>
+            </div>
 
-          <div className="pt-1">
-            <p className="mb-2 text-muted">Focus Areas:</p>
-            <ul className="space-y-1 pl-1">
-              {card.focusAreas.map((area) => (
-                <li key={area} className="flex gap-2 text-secondary">
-                  <span className="text-accent-secondary">•</span>
-                  {area}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <Field label="Languages">
-            <span className="text-accent-secondary">
-              {card.languages.join(' • ')}
-            </span>
-          </Field>
-
-          <div className="pt-1">
-            <p className="mb-1 text-muted">Current Goal:</p>
-            <p className="text-secondary">{card.currentGoal}</p>
-          </div>
-
-          <div className="mt-2 rounded-lg border border-border bg-bg/80 px-3 py-2">
-            <Field label="Status">
-              <span className="text-success">Currently Learning & Building</span>
+            <Field label="Name">
+              <span className="font-bold tracking-tight text-text">{site.name}</span>
             </Field>
-          </div>
-        </div>
+            <Field label="University">
+              <span className="text-accent font-semibold">{education.university}</span>
+            </Field>
+            <Field label="Degree">
+              <span className="text-secondary">{education.degree}</span>
+            </Field>
+            <Field label="Semester">
+              <span className="inline-block rounded-md border border-accent/25 bg-accent/10 px-2 py-0.5 text-[11px] text-accent">
+                {card.currentStatus}
+              </span>
+            </Field>
+            <Field label="Started">{card.started}</Field>
 
-        {/* Footer bar */}
-        <div className="flex items-center justify-between border-t border-border bg-navbar px-4 py-2 font-mono text-[10px] text-muted">
-          <span>~/portfolio/hero</span>
-          <span className="text-accent-secondary">UTF-8 · zsh</span>
+            {/* Focus areas */}
+            <div className="pt-1.5">
+              <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-muted">Focus Areas</p>
+              <div className="grid grid-cols-2 gap-1.5 pl-0.5">
+                {card.focusAreas.map((area) => (
+                  <div key={area} className="flex items-center gap-1.5 text-secondary text-[11px]">
+                    <span className="text-accent font-bold">›</span>
+                    {area}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Languages */}
+            <div className="pt-1">
+              <Field label="Languages">
+                <div className="flex flex-wrap gap-1">
+                  {card.languages.map((lang) => (
+                    <span
+                      key={lang}
+                      className="rounded border border-border bg-surface-hover px-2 py-0.5 font-mono text-[10px] font-semibold text-text shadow-sm"
+                    >
+                      {lang}
+                    </span>
+                  ))}
+                </div>
+              </Field>
+            </div>
+
+            {/* Tools */}
+            <div className="pt-0.5">
+              <Field label="Tools">
+                <div className="flex flex-wrap gap-1">
+                  {card.tools.map((t) => (
+                    <span
+                      key={t}
+                      className="rounded border border-border bg-surface-hover px-2 py-0.5 font-mono text-[10px] text-secondary"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </Field>
+            </div>
+
+            {/* Security */}
+            <div className="pt-0.5">
+              <Field label="Security">
+                <div className="flex flex-wrap gap-1">
+                  {card.security.map((s) => (
+                    <span
+                      key={s}
+                      className="rounded border border-success/25 bg-success/8 px-2 py-0.5 font-mono text-[10px] text-success"
+                    >
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </Field>
+            </div>
+
+            {/* Goal */}
+            <div className="mt-3 rounded-xl border border-accent/18 bg-accent/5 p-3.5">
+              <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-accent">
+                Current Goal
+              </p>
+              <p className="text-secondary text-[11px] leading-relaxed">{card.currentGoal}</p>
+            </div>
+          </div>
+
+          {/* Status bar */}
+          <div className="flex items-center justify-between border-t border-border/60 bg-surface-hover/60 px-4 py-1.5 font-mono text-[10px] text-muted">
+            <span className="flex items-center gap-1.5">
+              <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+              ~/portfolio/hero
+            </span>
+            <span className="text-accent/70">UTF-8 · zsh</span>
+          </div>
         </div>
       </div>
     </motion.div>

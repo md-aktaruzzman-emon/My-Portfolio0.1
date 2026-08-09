@@ -5,19 +5,27 @@ export default function SectionShell({
   children,
   className = '',
   animate = true,
+  hasDivider = true,
 }) {
   const Wrapper = animate ? motion.section : 'section'
   const motionProps = animate
     ? {
-        initial: { opacity: 0, y: 16 },
+        initial: { opacity: 0, y: 28 },
         whileInView: { opacity: 1, y: 0 },
         viewport: { once: true, margin: '-80px' },
-        transition: { duration: 0.4, ease: 'easeOut' },
+        transition: { duration: 0.55, ease: [0.21, 0.47, 0.32, 0.98] },
       }
     : {}
 
   return (
-    <Wrapper id={id} className={`scroll-mt-24 py-20 md:py-24 ${className}`} {...motionProps}>
+    <Wrapper
+      id={id}
+      className={`relative scroll-mt-20 py-20 md:py-28 ${className}`}
+      {...motionProps}
+    >
+      {hasDivider && (
+        <div className="pointer-events-none absolute top-0 left-1/2 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-border to-transparent" />
+      )}
       <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">{children}</div>
     </Wrapper>
   )

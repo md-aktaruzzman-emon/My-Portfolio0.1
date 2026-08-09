@@ -10,9 +10,17 @@ import Skills from './sections/Skills'
 
 function App() {
   return (
-    <div className="min-h-screen bg-bg text-text">
+    <div className="relative min-h-screen overflow-x-hidden bg-bg text-text selection:bg-accent/25 selection:text-text">
+      {/* Subtle grid pattern */}
+      <div className="pointer-events-none fixed inset-0 bg-grid-pattern opacity-100" aria-hidden />
+      {/* Radial glow at the top-center */}
+      <div
+        className="pointer-events-none fixed top-0 left-1/2 -translate-x-1/2 h-[500px] w-[900px] rounded-full bg-accent/6 blur-[120px]"
+        aria-hidden
+      />
+
       <Navbar />
-      <main>
+      <main className="relative z-10">
         <Hero />
         <About />
         <Skills />

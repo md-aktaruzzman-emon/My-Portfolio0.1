@@ -14,11 +14,12 @@ export default function SkillChip({ label, level }) {
   const levelStyle = levelStyles[level] ?? 'bg-surface text-muted border-border'
   return (
     <motion.div
-      whileHover={{ scale: 1.04, y: -1 }}
-      whileTap={{ scale: 0.96 }}
-      className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface-hover/40 px-3 py-1.5 font-mono text-xs text-text shadow-sm transition-all hover:border-accent/30 hover:bg-surface-hover"
+      whileHover={{ scale: 1.03, y: -1.5 }}
+      whileTap={{ scale: 0.97 }}
+      transition={{ type: 'spring', stiffness: 450, damping: 25 }}
+      className="group inline-flex items-center gap-2 rounded-lg border border-border bg-surface-hover/40 px-3 py-1.5 font-mono text-xs text-text shadow-sm transition-colors hover:border-accent/40 hover:bg-surface-hover cursor-default"
     >
-      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent transition-transform duration-200 group-hover:scale-125" />
       <span>{label}</span>
       {level && (
         <span

@@ -1,7 +1,8 @@
 @import 'tailwindcss';
 
 :root,
-[data-theme='recruiter'] {
+[data-theme='recruiter'],
+[data-theme='dark'] {
   --color-bg: #0d1117;
   --color-surface: #161b22;
   --color-surface-hover: #21262d;
@@ -33,6 +34,24 @@
   --color-success: #3fb950;
 }
 
+/* ☀️ Light Theme — Premium Cloud Blue */
+[data-theme='light'] {
+  --color-bg: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-surface-hover: #F8FAFC;
+  --color-navbar: rgba(248, 250, 252, 0.88);
+  --color-border: #E2E8F0;
+  --color-border-hover: #CBD5E1;
+  --color-text: #0F172A;
+  --color-secondary: #475569;
+  --color-muted: #64748B;
+  --color-accent: #2563EB;
+  --color-accent-hover: #1D4ED8;
+  --color-accent-secondary: #3B82F6;
+  --color-cyan: #0891B2;
+  --color-success: #16A34A;
+}
+
 @theme {
   --color-bg: var(--color-bg);
   --color-surface: var(--color-surface);
@@ -54,6 +73,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -64,20 +84,34 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   overflow-x: hidden;
+  padding-bottom: env(safe-area-inset-bottom, 0);
 }
 
-/* Background tech pattern overlay */
-.bg-grid-pattern {
-  background-size: 32px 32px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+/* Premium Ambient Background */
+.bg-ambient-pattern {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 70% 50% at 50% 15%, black 40%, transparent 95%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 50% at 50% 15%, black 40%, transparent 95%);
 }
 
+[data-theme='light'] .bg-ambient-pattern {
+  background-image: radial-gradient(rgba(37, 99, 235, 0.08) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 70% 50% at 50% 15%, black 35%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 50% at 50% 15%, black 35%, transparent 90%);
+}
+
+/* Atmospheric Ambient Glows */
 .bg-radial-glow {
-  background: radial-gradient(circle 500px at 50% 20%, rgba(59, 130, 246, 0.12), transparent 80%);
+  background: radial-gradient(circle 600px at 50% -10%, rgba(59, 130, 246, 0.14), transparent 75%),
+              radial-gradient(circle 450px at 85% 20%, rgba(34, 211, 238, 0.08), transparent 70%);
+}
+
+[data-theme='light'] .bg-radial-glow {
+  background: radial-gradient(circle 650px at 50% -15%, rgba(37, 99, 235, 0.08), transparent 75%),
+              radial-gradient(circle 450px at 85% 15%, rgba(8, 145, 178, 0.05), transparent 70%);
 }
 
 ::selection {
@@ -87,7 +121,8 @@ body {
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
@@ -101,6 +136,15 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(59, 130, 246, 0.5);
+}
+
+/* Hide scrollbar utility for swipeable containers */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 @keyframes cursor-blink {
@@ -128,7 +172,20 @@ body {
 }
 
 .animate-subtle-glow {
-  animation: subtle-pulse 6s ease-in-out infinite;
+  animation: subtle-pulse 7s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 12s linear infinite;
 }
 
 @keyframes fade-in {
@@ -150,4 +207,26 @@ body {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
   border-radius: 6px;
+}
+
+/* Touch target sizing */
+@media (pointer: coarse) {
+  button, a, input, select, textarea {
+    touch-action: manipulation;
+  }
+}
+
+/* Accessibility / Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }

@@ -6,16 +6,47 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Md. Aktaruzzman Emon — Computer Science undergraduate portfolio."
+      content="Md. Aktaruzzman Emon — 3rd Year Computer Science & Engineering Undergraduate at University of Asia Pacific. Building software with C++, Python, SQL, and defensive security foundations."
     />
+    <meta name="keywords" content="Md. Aktaruzzman Emon, CSE Student, Developer, C++, Python, Systems Programming, Cybersecurity, University of Asia Pacific, Portfolio" />
+    <meta name="author" content="Md. Aktaruzzman Emon" />
+    <meta name="theme-color" content="#0d1117" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Md. Aktaruzzman Emon | CSE Student & Developer" />
+    <meta property="og:description" content="Portfolio of Md. Aktaruzzman Emon — Computer Science & Engineering undergraduate at UAP focused on systems programming, software engineering, and defensive cybersecurity." />
+    <meta property="og:image" content="/emon-portrait.jpg" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Md. Aktaruzzman Emon | CSE Student & Developer" />
+    <meta name="twitter:description" content="Portfolio of Md. Aktaruzzman Emon — Computer Science & Engineering undergraduate at UAP." />
+    <meta name="twitter:image" content="/emon-portrait.jpg" />
+
+    <!-- Google Fonts Preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <title>EmOn | Md. Aktaruzzman Emon — CSE Student & Developer</title>
-  
+    <!-- Anti-FOUC Theme Script -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio_theme');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.setAttribute('data-theme', saved);
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+            document.documentElement.setAttribute('data-theme', 'light');
+          } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <title>Md. Aktaruzzman Emon | CSE Student & Developer</title>
   </head>
   <body>
     <div id="root"></div>

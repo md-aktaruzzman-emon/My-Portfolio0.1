@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { ArrowUp, Code2, Mail } from 'lucide-react'
 import { site } from '../data/site'
+import { TRANSITION_EASE, DURATION } from '../utils/motion'
 
 function GithubIcon(props) {
   return (
@@ -46,7 +47,13 @@ export default function Footer() {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' })
 
   return (
-    <footer className="relative border-t border-border overflow-hidden">
+    <motion.footer
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ duration: DURATION.section, ease: TRANSITION_EASE }}
+      className="relative border-t border-border overflow-hidden"
+    >
       {/* Subtle top glow strip */}
       <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-px w-1/2 bg-gradient-to-r from-transparent via-accent/35 to-transparent" />
       <div className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 h-24 w-64 bg-accent/5 blur-[40px] rounded-full" />
@@ -54,15 +61,19 @@ export default function Footer() {
       <div className="relative mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 py-10 sm:flex-row sm:px-6 lg:px-8">
         {/* Brand */}
         <div className="flex flex-col items-center gap-2 sm:items-start">
-          <a href="#home" className="flex items-center gap-2 text-sm font-bold tracking-tight text-text">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-accent/35 bg-accent/10 text-accent">
-              <Code2 className="h-3.5 w-3.5" aria-hidden />
+          <motion.a
+            href="#home"
+            whileHover={{ scale: 1.02 }}
+            className="group flex items-center gap-2 text-sm font-bold tracking-tight text-text"
+          >
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg border border-accent/35 bg-accent/10 text-accent transition-all duration-200 group-hover:border-accent/60 group-hover:bg-accent/20">
+              <Code2 className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-6" aria-hidden />
             </div>
             <span>
               <span className="text-accent">{site.brand}</span>
               <span className="text-text/70">.dev</span>
             </span>
-          </a>
+          </motion.a>
           <p className="text-center text-[11px] text-muted sm:text-left">
             © {year} {site.name}
           </p>
@@ -73,38 +84,44 @@ export default function Footer() {
 
         {/* Social links + back to top */}
         <div className="flex items-center gap-3">
-          <a
+          <motion.a
+            whileHover={{ scale: 1.08, y: -2 }}
+            whileTap={{ scale: 0.92 }}
             href={site.contact.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface-hover text-muted transition-all hover:border-accent/40 hover:text-accent hover:shadow-sm hover:shadow-accent/10"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface-hover text-muted transition-colors hover:border-accent/40 hover:text-accent hover:shadow-sm hover:shadow-accent/10 cursor-pointer"
             aria-label="GitHub Profile"
           >
             <GithubIcon />
-          </a>
-          <a
+          </motion.a>
+          <motion.a
+            whileHover={{ scale: 1.08, y: -2 }}
+            whileTap={{ scale: 0.92 }}
             href={site.contact.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface-hover text-muted transition-all hover:border-accent/40 hover:text-accent hover:shadow-sm hover:shadow-accent/10"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface-hover text-muted transition-colors hover:border-accent/40 hover:text-accent hover:shadow-sm hover:shadow-accent/10 cursor-pointer"
             aria-label="LinkedIn Profile"
           >
             <LinkedinIcon />
-          </a>
-          <a
+          </motion.a>
+          <motion.a
+            whileHover={{ scale: 1.08, y: -2 }}
+            whileTap={{ scale: 0.92 }}
             href={`mailto:${site.contact.email}`}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface-hover text-muted transition-all hover:border-accent/40 hover:text-accent hover:shadow-sm hover:shadow-accent/10"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface-hover text-muted transition-colors hover:border-accent/40 hover:text-accent hover:shadow-sm hover:shadow-accent/10 cursor-pointer"
             aria-label="Send Email"
           >
             <Mail className="h-4 w-4" />
-          </a>
+          </motion.a>
 
           <motion.button
-            whileHover={{ scale: 1.1, y: -2 }}
-            whileTap={{ scale: 0.9 }}
+            whileHover={{ scale: 1.08, y: -2 }}
+            whileTap={{ scale: 0.92 }}
             type="button"
             onClick={scrollToTop}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent/30 bg-accent/10 text-accent transition-all hover:border-accent/50 hover:bg-accent/18 hover:shadow-sm hover:shadow-accent/20 cursor-pointer"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent/30 bg-accent/10 text-accent transition-colors hover:border-accent/50 hover:bg-accent/20 hover:shadow-sm hover:shadow-accent/20 cursor-pointer"
             title="Back to top"
             aria-label="Back to top"
           >
@@ -112,6 +129,6 @@ export default function Footer() {
           </motion.button>
         </div>
       </div>
-    </footer>
+    </motion.footer>
   )
 }

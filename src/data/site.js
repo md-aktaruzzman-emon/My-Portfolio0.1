@@ -3,8 +3,7 @@ export const navLinks = [
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
-  { id: 'education', label: 'Education' },
-  { id: 'goals', label: 'Roadmap' },
+  { id: 'exploring', label: 'Exploring' },
   { id: 'contact', label: 'Contact' },
 ]
 
@@ -12,12 +11,13 @@ export const site = {
   brand: 'EmOn',
   name: 'Md. Aktaruzzman Emon',
   initials: 'Em',
-  role: 'Computer Science & Engineering Student',
+  role: 'CSE Student | Developer | Aspiring AI & Cybersecurity Engineer',
   headline:
-    'University of Asia Pacific · Systems Programming · Defensive Cybersecurity · Software Engineering',
+    'University of Asia Pacific · Systems & Software Development · AI & Defensive Security Focus',
   heroTagline:
-    '3rd year CSE student building practical, reliable software. Focused on core engineering fundamentals, systems programming, and preparing for software engineering internships.',
-  
+    '3rd year Computer Science & Engineering student at the University of Asia Pacific. Building practical software with a strong foundation in C++, Python, database systems, and low-level engineering fundamentals.',
+  resumeUrl: '#contact', // Can be replaced with actual /resume.pdf link
+
   identityCard: {
     command: 'cat dev-profile.json',
     terminalUser: 'emon@uap-cse',
@@ -27,47 +27,101 @@ export const site = {
     degree: 'B.Sc. in Computer Science & Engineering',
     focusAreas: [
       'Software Engineering',
-      'Systems Programming',
+      'Systems Programming & C++',
       'Defensive Cybersecurity',
       'Problem Solving & DSA',
-      'Database Systems',
+      'Database Architecture',
     ],
     languages: ['C', 'C++', 'Java', 'Python', 'SQL'],
     tools: ['Git', 'GitHub', 'Linux', 'GitHub Actions', 'CMake'],
-    security: ['Nmap', 'Wireshark'],
-    currentGoal: 'Building production-grade projects & preparing for software engineering internships.',
+    security: ['Nmap', 'Wireshark', 'Packet Analysis'],
+    currentGoal: 'Building reliable projects & preparing for software engineering internships.',
     liveStatus: 'Active & Building',
   },
 
   about: {
     title: 'Mindset & Approach',
     description:
-      'I believe strong software engineers master fundamentals before frameworks — clear logic, deep understanding of memory & OS concepts, and defensive coding.',
+      'I believe great engineers master core principles before frameworks — understanding memory, operating systems, clean architecture, and defensive programming.',
     paragraph:
-      'As a Computer Science & Engineering student at the University of Asia Pacific, I focus on understanding how software works under the hood. In C and C++, I build systems and DSA implementations. In Java and Python, I write clean OOP applications and utility tools. I value documentation, edge-case testing, and continuous learning.',
+      'As a CSE undergraduate at the University of Asia Pacific, I prioritize understanding how computers and software operate under the hood. In C and C++, I practice data structures and systems concepts. In Java and Python, I build structured OOP tools and exploratory applications. I value clear code, thorough documentation, and steady technical growth.',
     highlights: [
       {
         icon: 'Code2',
         title: 'Core Fundamentals',
-        text: 'Clean memory management, data structures, algorithm analysis, and modular code design.',
+        text: 'Mastering memory management, algorithmic efficiency, data structures, and modular design patterns.',
       },
       {
         icon: 'Shield',
         title: 'Defensive Security',
-        text: 'Understanding secure coding practices, vulnerability awareness, and lab-based defensive techniques.',
+        text: 'Developing awareness of secure development principles, network protocols, and defensive security testing.',
       },
       {
         icon: 'Terminal',
-        title: 'Practical Building',
-        text: 'Developing real utility projects, database-backed applications, and readable repositories.',
+        title: 'Practical Engineering',
+        text: 'Writing structured repositories, relational database schemas, and maintainable software utilities.',
       },
       {
         icon: 'Target',
         title: 'Career Target',
-        text: 'Preparing systematically for upcoming software engineering internships and collaborative research.',
+        text: 'Systematically preparing for CSE internships and contributing to real-world engineering teams.',
       },
     ],
   },
+
+  hobbies: [
+    {
+      icon: 'Binary',
+      title: 'Algorithmic Problem Solving',
+      description: 'Analyzing algorithm efficiency and solving graph, tree, and dynamic programming challenges in C++.',
+      tag: 'DSA Practice',
+    },
+    {
+      icon: 'Terminal',
+      title: 'Linux & Terminal Workflows',
+      description: 'Customizing shell environments, writing automation scripts, and exploring Unix command-line utilities.',
+      tag: 'Systems',
+    },
+    {
+      icon: 'BookOpen',
+      title: 'CS & Tech Literature',
+      description: 'Reading about operating system internals, memory safety developments, and AI security architectures.',
+      tag: 'Continuous Learning',
+    },
+    {
+      icon: 'Network',
+      title: 'Network & Packet Labs',
+      description: 'Experimenting with packet inspection using Wireshark and network mapping with Nmap in isolated testbeds.',
+      tag: 'Hands-on Labs',
+    },
+  ],
+
+  learning: [
+    {
+      title: 'Advanced DSA & C++ Optimization',
+      status: 'Active Practice',
+      description: 'Deepening proficiency in graph algorithms, advanced tree structures, memory layouts, and algorithmic time/space optimization in C++.',
+      topics: ['Graphs & Trees', 'Dynamic Programming', 'Memory Layouts', 'C++ STL'],
+    },
+    {
+      title: 'AI & Machine Learning Foundations',
+      status: 'Exploring',
+      description: 'Building strong foundational intuition in linear algebra, data processing, and basic neural network architectures in Python.',
+      topics: ['Python Data Stack', 'Neural Network Basics', 'Model Evaluation', 'Math Foundations'],
+    },
+    {
+      title: 'Defensive Security & Network Protocols',
+      status: 'Building Foundations',
+      description: 'Studying transport layer protocols, socket programming, vulnerability scanning fundamentals, and secure coding practices.',
+      topics: ['TCP/IP & Sockets', 'Wireshark Analysis', 'Defensive Hardening', 'Web Security Basics'],
+    },
+    {
+      title: 'Containerization & System Tooling',
+      status: 'In Progress',
+      description: 'Learning Docker container workflows, system services configuration on Linux, and basic CI/CD automation.',
+      topics: ['Docker Containers', 'Linux Systemd', 'GitHub Actions', 'CMake'],
+    },
+  ],
 
   education: {
     university: 'University of Asia Pacific',
@@ -92,40 +146,47 @@ export const site = {
     ],
   },
 
-  goals: [
-    {
-      step: '01',
-      title: 'Data Structures & Algorithms Mastery',
-      description:
-        'Continuously solving problems in C++, optimizing time and space complexity, and mastering core graph and dynamic programming patterns.',
-      icon: 'brain',
-      status: 'Current Focus',
-    },
-    {
-      step: '02',
-      title: 'Practical Systems & Web Projects',
-      description:
-        'Building full-stack and systems projects using React, Node/SQL, and C++ utilities to demonstrate real-world engineering capability.',
-      icon: 'code',
-      status: 'In Progress',
-    },
-    {
-      step: '03',
-      title: 'Open Source & Collaborative Work',
-      description:
-        'Contributing to developer tools, refining GitHub documentation, and participating in peer code reviews.',
-      icon: 'git',
-      status: 'Upcoming',
-    },
-    {
-      step: '04',
-      title: 'Software Engineering Internship',
-      description:
-        'Securing a competitive CSE internship to apply systems knowledge, learn industry workflows, and ship real product code.',
-      icon: 'rocket',
-      status: 'Target Goal',
-    },
-  ],
+  exploring: {
+    label: 'EXPLORING',
+    title: 'Areas I Want to Learn',
+    description:
+      'Exploring different areas of computer science to understand where I can create the most value and build stronger technical skills.',
+    footerNote: 'These are areas I am currently interested in exploring and learning.',
+    areas: [
+      {
+        id: 'ai',
+        number: '01',
+        title: 'Artificial Intelligence',
+        description: 'Explore AI concepts, machine learning, and intelligent systems.',
+        icon: 'Brain',
+        tags: ['Machine Learning', 'Intelligent Systems', 'AI Concepts'],
+      },
+      {
+        id: 'cybersecurity',
+        number: '02',
+        title: 'Cybersecurity',
+        description: 'Learn about secure systems, network security, and practical cybersecurity.',
+        icon: 'ShieldCheck',
+        tags: ['Secure Systems', 'Network Security', 'Practical Security'],
+      },
+      {
+        id: 'ai-apps',
+        number: '03',
+        title: 'AI-Powered Applications',
+        description: 'Explore how AI can be used to build useful and intelligent software applications.',
+        icon: 'Sparkles',
+        tags: ['Applied AI', 'Intelligent Software', 'Software Applications'],
+      },
+      {
+        id: 'secure-dev',
+        number: '04',
+        title: 'Secure Software Development',
+        description: 'Learn how to design and develop software with security, reliability, and good engineering practices in mind.',
+        icon: 'Lock',
+        tags: ['Secure Architecture', 'Reliability', 'Good Practices'],
+      },
+    ],
+  },
 
   contact: {
     email: 'mdaktaruzzman1156@gmail.com',
@@ -134,14 +195,13 @@ export const site = {
     linkedin: 'https://www.linkedin.com/in/mdaktaruzzmanemon/',
     linkedinHandle: '@mdaktaruzzmanemon',
     linkedinLabel: 'Connect on LinkedIn',
-    linkedinNote: 'LinkedIn profile coming soon',
     location: 'Dhaka, Bangladesh',
-    availability: 'Open for Internships & Projects',
+    availability: 'Open for Internships & Collaborative Projects',
     cta:
       'Feel free to reach out for internship opportunities, study collaboration, or project feedback. Email is the fastest way to get in touch!',
   },
 
   footer: {
-    tagline: 'Built with React, Tailwind CSS & Framer Motion · Designed for performance and clarity.',
+    tagline: 'Built with React, Tailwind CSS & Framer Motion · Designed for performance, clarity, and genuine developer identity.',
   },
 }

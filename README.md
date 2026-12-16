@@ -5,7 +5,8 @@ Portfolio for **Md. Aktaruzzman Emon** (brand: **EmOn**), CSE student at **Unive
 ## Run locally
 
 ```bash
-cd "C:\Users\Md Aktaruzzman Emon\CURSORaI\PROTFOLIO3"
+git clone https://github.com/md-aktaruzzman-emon/My-Portfolio0.1.git
+cd My-Portfolio0.1
 npm install
 npm run dev
 ```
